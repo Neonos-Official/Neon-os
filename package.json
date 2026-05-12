@@ -1,0 +1,21 @@
+{
+  "name": "neon-os",
+  "version": "1.0.1",
+  "description": "Il sistema operativo del NEON",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.neon.os",
+    "win": {
+      "target": "portable",
+      "artifactName": "NEON-OS-v1.1.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.0.1",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>NEON OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="desktop">
+        <div id="main-trash" class="icon trash" style="top: 20px; left: 20px;" onclick="openWin('trash-win')">
+            🗑️<br>CESTINO
+        </div>
+        
+        <div id="file-container"></div>
+
+        <div id="terminal-win" class="win hidden" style="width: 500px; height: 300px; top: 120px; left: 150px;">
+            <div class="win-header" onmousedown="dragWin(event, 'terminal-win')">
+                <span>TERMINAL.exe</span>
+                <button onclick="closeWin('terminal-win')">X</button>
+            </div>
+            <div id="terminal-body" style="flex-grow: 1; background: #000; padding: 10px; font-family: monospace; overflow-y: auto;">
+                <div id="terminal-output">NEON OS [Versione 1.1.0]<br>Digitare 'help' per i comandi.</div>
+                <div style="display: flex; margin-top: 5px;">
+                    <span style="color: #00f2ff; margin-right: 5px;">&gt;</span>
+                    <input type="text" id="terminal-input" style="background: none; border: none; color: #00f2ff; outline: none; flex-grow: 1; font-family: monospace;">
+                </div>
+            </div>
+        </div>
+
+        <div id="browser-win" class="win hidden" style="width: 800px; height: 550px; top: 50px; left: 50px;">
+            <div class="win-header" onmousedown="dragWin(event, 'browser-win')">
+                <span>🌐 NEON_BROWSER</span>
+                <button onclick="closeWin('browser-win')">X</button>
+            </div>
+            <iframe src="https://duckduckgo.com/?kae=d" style="width:100%; height:calc(100% - 30px); border:none; background: #fff;"></iframe>
+        </div>
+
+        <div id="snake-win" class="win hidden" style="width: 420px; height: 500px; top: 80px; left: 200px;">
+            <div class="win-header" onmousedown="dragWin(event, 'snake-win')">
+                <span>🐍 NEON_SNAKE.exe</span>
+                <button onclick="closeWin('snake-win')">X</button>
+            </div>
+            <div class="win-body" style="background: #000; display: flex; flex-direction: column; align-items: center; padding: 10px; height: calc(100% - 40px);">
+                <div id="snake-score" style="color: #00ff44; font-family: monospace; margin-bottom: 10px;">SCORE: 0</div>
+                <canvas id="snakeCanvas" width="300" height="300" style="border: 2px solid #00ff44;"></canvas>
+                <button onclick="startSnakeGame()" style="margin-top: 15px; background: #000; color: #00ff44; border: 1px solid #00ff44; padding: 5px 20px; cursor: pointer; font-family: monospace;">START / RESET</button>
+            </div>
+        </div>
+
+        <div id="store-win" class="win hidden" style="width: 450px; height: 350px; top: 80px; left: 300px;">
+            <div class="win-header" onmousedown="dragWin(event, 'store-win')">
+                <span>NEON_STORE.v1</span>
+                <button onclick="closeWin('store-win')">X</button>
+            </div>
+            <div style="padding: 20px; background: #000; overflow-y: auto; height: calc(100% - 40px);">
+                <h2 style="color: #00f2ff; border-bottom: 1px solid #00f2ff; padding-bottom: 10px;">APP DISPONIBILI</h2>
+                <div id="store-list" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; padding: 10px;">
+                        <span>🌐 NEON Browser</span>
+                        <button id="btn-install-browser" onclick="installApp('browser')" style="background: #00f2ff; color: #000; border: none; padding: 5px 10px; cursor: pointer;">INSTALLA</button>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; padding: 10px;">
+                        <span>🐍 NEON Snake</span>
+                        <button id="btn-install-snake" onclick="installApp('snake')" style="background: #00f2ff; color: #000; border: none; padding: 5px 10px; cursor: pointer;">INSTALLA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="editor-win" class="win hidden" style="width: 400px; height: 300px; top: 100px; left: 200px;">
+            <div class="win-header" onmousedown="dragWin(event, 'editor-win')"><span>EDITOR</span><button onclick="closeWin('editor-win')">X</button></div>
+            <textarea id="note-text" style="width:100%; height:70%; background:#111; color:#00f2ff; border:none; padding:10px;"></textarea>
+            <button class="action-btn" onclick="saveNote()" style="width:100%; padding:10px; background:#00f2ff; border:none; cursor:pointer;">SALVA</button>
+        </div>
+
+        <div id="settings-win" class="win hidden" style="width: 400px; height: 500px; top: 50px; left: 400px;">
+            <div class="win-header" onmousedown="dragWin(event, 'settings-win')"><span>SYSTEM_CONTROL</span><button onclick="closeWin('settings-win')">X</button></div>
+            <div style="padding: 20px; background: #000;">
+                <label>Rinomina Sistema:</label>
+                <input type="text" id="set-os-name" style="width:100%; margin-bottom:10px; background:#111; color:#00f2ff; border:1px solid #00f2ff;">
+                <button onclick="applySettings()" style="width:100%; background:#00f2ff; padding:10px; cursor:pointer;">SALVA</button>
+            </div>
+        </div>
+
+        <div id="start-menu" class="hidden">
+            <div class="menu-head">NEON OS - SISTEMA</div>
+            <button onclick="openWin('terminal-win')">📟 Terminale</button>
+            <button onclick="openWin('store-win')">🛍️ NEON Store</button>
+            <button onclick="openWin('settings-win')">⚙️ Impostazioni</button>
+            <button onclick="location.reload()">🔄 Riavvia</button>
+        </div>
+
+        <div id="taskbar">
+            <button class="start-btn" onclick="toggleStart()">NEON</button>
+            <div id="clock">00:00:00</div>
+        </div>
+    </div>
+
+    <script src="setup.js"></script>
+    <script src="core.js"></script>
+    <script src="updates.js"></script>
+
+</body>
+</html>
